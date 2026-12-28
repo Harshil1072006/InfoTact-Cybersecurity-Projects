@@ -1,0 +1,70 @@
+{
+  "name": "ecommerce-devsecops-app",
+  "version": "1.0.0",
+  "description": "Sample e-commerce application for DevSecOps pipeline demonstration",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "jest --coverage --runInBand --forceExit",
+    "test:ci": "jest --coverage --ci --runInBand --forceExit --reporters=default --reporters=jest-junit",
+    "lint": "eslint src tests --ext .js",
+    "lint:fix": "eslint src tests --ext .js --fix",
+    "audit:ci": "npm audit --audit-level=high"
+  },
+  "keywords": [
+    "ecommerce",
+    "devsecops",
+    "security",
+    "pipeline"
+  ],
+  "author": "DevSecOps Intern",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "2.4.3",
+    "compression": "1.8.2",
+    "cors": "2.8.6",
+    "dotenv": "16.6.1",
+    "express": "4.22.3",
+    "express-rate-limit": "6.11.2",
+    "express-validator": "7.3.2",
+    "helmet": "7.2.0",
+    "jsonwebtoken": "9.0.3",
+    "morgan": "1.12.1",
+    "uuid": "9.0.1",
+    "winston": "3.19.0"
+  },
+  "devDependencies": {
+    "eslint": "8.57.1",
+    "jest": "29.7.0",
+    "jest-junit": "16.0.0",
+    "nodemon": "3.1.14",
+    "supertest": "6.3.4"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "coverageDirectory": "coverage",
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/server.js"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "lines": 70
+      }
+    },
+    "reporters": [
+      "default",
+      [
+        "jest-junit",
+        {
+          "outputDirectory": "test-results",
+          "outputName": "junit.xml"
+        }
+      ]
+    ]
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

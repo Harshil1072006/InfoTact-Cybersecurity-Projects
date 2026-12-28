@@ -1,0 +1,15 @@
+name: Legacy Docker Build Compatibility
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build canonical Node API image
+        run: docker build --target production -t ecommerce-devsecops-api:local ./app
