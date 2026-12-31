@@ -12,8 +12,8 @@ A practical security engineering portfolio showing two complementary workflows: 
 
 | Module | What you can explore | Project files |
 |---|---|---|
-| **Threat Intelligence & SOC** | IOC ingestion, validation, risk scoring, MongoDB storage, Elasticsearch indexing and Kibana visualizations | [Overview](Month-01/Month-01/PROJECT-01/README.md) · [Python source](Month-01/Month-01/PROJECT-01/src) · [Tests](Month-01/Month-01/PROJECT-01/tests) |
-| **DevSecOps & Application Security** | Secure Express API, authorization, input validation, dependency hygiene, container and infrastructure scanning | [Overview](Month-02/README.md) · [Application source](Month-02/app/src) · [Verification](Month-02/docs/VERIFICATION.md) |
+| **Threat Intelligence & SOC** | IOC ingestion, validation, risk scoring, MongoDB storage, Elasticsearch indexing and Kibana visualizations | [Overview](Threat-Intelligence-Platform/README.md) · [Python source](Threat-Intelligence-Platform/src) · [Tests](Threat-Intelligence-Platform/tests) |
+| **DevSecOps & Application Security** | Secure Express API, authorization, input validation, dependency hygiene, container and infrastructure scanning | [Overview](DevSecOps-Security-Pipeline/README.md) · [Application source](DevSecOps-Security-Pipeline/app/src) · [Verification](DevSecOps-Security-Pipeline/docs/VERIFICATION.md) |
 
 ## Architecture
 
@@ -47,14 +47,14 @@ The two tracks demonstrate complementary security operations practices. They are
 
 | Explore the implementation | Open |
 |---|---|
-| Original feed configuration | [feeds.json](Month-01/Month-01/PROJECT-01/feeds.json) |
-| Python collectors | [fetch_feeds.py](Month-01/Month-01/PROJECT-01/src/fetch_feeds.py) |
-| Input validation and risk model | [models.py](Month-01/Month-01/PROJECT-01/src/models.py) |
-| Database and deduplication | [db.py](Month-01/Month-01/PROJECT-01/src/db.py) |
-| Search indexing | [es_client.py](Month-01/Month-01/PROJECT-01/src/es_client.py) |
-| Log parsing | [Logstash pipeline](Month-01/Month-01/PROJECT-01/logstash/pipeline/logstash.conf) |
-| Dashboard definition | [Kibana saved objects](Month-01/Month-01/PROJECT-01/kibana/dashboard_export.ndjson) |
-| Supplemental research feeds | [research_feeds.py](Month-01/Month-01/PROJECT-01/src/research_feeds.py) |
+| Original feed configuration | [feeds.json](Threat-Intelligence-Platform/feeds.json) |
+| Python collectors | [fetch_feeds.py](Threat-Intelligence-Platform/src/fetch_feeds.py) |
+| Input validation and risk model | [models.py](Threat-Intelligence-Platform/src/models.py) |
+| Database and deduplication | [db.py](Threat-Intelligence-Platform/src/db.py) |
+| Search indexing | [es_client.py](Threat-Intelligence-Platform/src/es_client.py) |
+| Log parsing | [Logstash pipeline](Threat-Intelligence-Platform/logstash/pipeline/logstash.conf) |
+| Dashboard definition | [Kibana saved objects](Threat-Intelligence-Platform/kibana/dashboard_export.ndjson) |
+| Supplemental research feeds | [research_feeds.py](Threat-Intelligence-Platform/src/research_feeds.py) |
 
 <details>
 <summary><strong>View external provider coverage</strong></summary>
@@ -83,7 +83,7 @@ The sample e-commerce API demonstrates security throughout the software developm
 | Container and infrastructure review | Docker, Nginx, Terraform, Trivy and Checkov reference gates |
 | Dynamic analysis | Isolated local test application and ZAP pipeline reference |
 
-[Explore API code](Month-02/app/src) · [Architecture](Month-02/architecture.md) · [Security testing evidence](Month-02/docs/VERIFICATION.md)
+[Explore API code](DevSecOps-Security-Pipeline/app/src) · [Architecture](DevSecOps-Security-Pipeline/architecture.md) · [Security testing evidence](DevSecOps-Security-Pipeline/docs/VERIFICATION.md)
 
 ## Try the demos
 
@@ -93,7 +93,7 @@ The sample e-commerce API demonstrates security throughout the software developm
 Requires Python 3.11+.
 
 ```bash
-cd Month-01/Month-01/PROJECT-01
+cd Threat-Intelligence-Platform
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -112,7 +112,7 @@ The two demo commands use synthetic fixtures by default, with no external reques
 Requires Node.js and npm.
 
 ```bash
-cd Month-02/app
+cd DevSecOps-Security-Pipeline/app
 npm ci --ignore-scripts
 npm run lint
 npm run test:ci
@@ -136,7 +136,7 @@ Open the local API at `http://127.0.0.1:3000/health`. The sample application is 
 | Dependency audit | **11 findings remain**, including 3 high and 2 critical |
 | Native Kibana import, live feeds, Docker, Terraform, hosted CI | Not verified end-to-end |
 
-[Latest threat intelligence update](Month-01/Month-01/PROJECT-01/POST_INTERNSHIP_UPDATE_2026-12-31.md) · [DevSecOps test report](Month-02/docs/VERIFICATION.md) · [Source provenance](PROVENANCE.md)
+[Latest threat intelligence update](Threat-Intelligence-Platform/POST_INTERNSHIP_UPDATE_2026-12-31.md) · [DevSecOps test report](DevSecOps-Security-Pipeline/docs/VERIFICATION.md) · [Source provenance](PROVENANCE.md)
 
 ---
 
