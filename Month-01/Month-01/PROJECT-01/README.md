@@ -1,5 +1,10 @@
 # Threat Intelligence Platform (TIP) — Project 01
 
+## Post-internship portfolio update — 31 December 2026
+
+[New revision and verification notes](POST_INTERNSHIP_UPDATE_2026-12-31.md). Three supplemental **review-only** provider adapters are available with `python -m src.cli review-feeds` (offline by default). The original ingestion pipeline covers five external providers; the new adapters increase implemented provider coverage to eight across two separate workflows. Native live-feed and Kibana import verification remain pending. Feed indicator volume is not a daily SOC alert count.
+
+
 [![CI — TIP Test Suite](https://github.com/Infotact-group-01/Month-01/actions/workflows/tip-tests.yml/badge.svg)](https://github.com/Infotact-group-01/Month-01/actions/workflows/tip-tests.yml)
 
 > Automated cybersecurity threat intelligence aggregation, risk scoring, and SIEM visualisation for financial institutions.
@@ -44,7 +49,7 @@ prototype against production or on a machine without authorization.
 ## 📋 What This Project Does
 
 This platform automatically:
-1. **Collects** real threat data from 6 sources (3 free public feeds + 3 live APIs)
+1. **Collects** indicators from five external providers (three public text feeds and two API integrations) plus a local test feed
 2. **Cleans and validates** every indicator into a standard format
 3. **Calculates a risk score** (0–100) for each threat based on source, tags, and confidence
 4. **Stores** everything in MongoDB (deduplicated — no repeated entries)
@@ -242,7 +247,7 @@ Expected output: `8.16.0`
 ### Step 5 — Run the Ingestion Pipeline
 
 This is the main command. It does everything:
-- Fetches data from all 6 sources
+- Fetches configured public and API feeds plus the local test fixture; missing credentials skip the corresponding API
 - Validates and risk-scores every indicator
 - Inserts into MongoDB
 - Syncs everything to Elasticsearch

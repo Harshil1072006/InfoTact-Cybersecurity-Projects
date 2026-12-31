@@ -52,6 +52,11 @@ def cmd_demo(_args: argparse.Namespace) -> None:
     print(json.dumps(build_demo_report(), indent=2))
 
 
+def cmd_review_feeds(args: argparse.Namespace) -> None:
+    from .research_feeds import build_review_report
+    print(json.dumps(build_review_report(live=args.live), indent=2))
+
+
 def cmd_ingest(_args: argparse.Namespace) -> None:
     """Run the full ingestion pipeline."""
     print(_header("TIP — Ingestion Pipeline"))
@@ -137,6 +142,8 @@ def main() -> None:
     )
     sub = parser.add_subparsers(dest="command", help="Available commands")
 
+    review = sub.add_parser("review-feeds", help="Read-only supplemental feed evidence (offline fixtures by default)")
+    review.add_argument("--live", action="store_true", help="Explicitly query provider endpoints; no DB or firewall writes")
     sub.add_parser("demo", help="Offline synthetic triage report; no network or services")
     sub.add_parser("ingest", help="Run full ingestion pipeline")
     sub.add_parser("fetch", help="Fetch feeds (JSON output, no DB)")
@@ -147,6 +154,7 @@ def main() -> None:
 
     commands = {
         "demo": cmd_demo,
+        "review-feeds": cmd_review_feeds,
         "ingest": cmd_ingest,
         "fetch": cmd_fetch,
         "stats": cmd_stats,
